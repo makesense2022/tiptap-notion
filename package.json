@@ -25,6 +25,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && tsc -p tsconfig.build.json",
+    "build:demo": "vite build --mode demo --outDir dist-demo",
     "preview": "vite preview",
     "prepublishOnly": "pnpm run build",
     "typecheck": "tsc --noEmit --pretty"

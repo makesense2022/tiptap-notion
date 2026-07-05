@@ -61,7 +61,10 @@ const App: React.FC = () => {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Tiptap Notion-like</h1>
+        <div>
+          <p className="eyebrow">React package demo</p>
+          <h1>Tiptap Editor</h1>
+        </div>
         <div className="toolbar">
           <label className="toggle">
             <input type="checkbox" checked={readOnly} onChange={(e) => setReadOnly(e.target.checked)} />
@@ -70,8 +73,31 @@ const App: React.FC = () => {
         </div>
       </header>
 
-      <main>
-        <Editor value={blocks} onChange={setBlocks} readOnly={readOnly} />
+      <main className="demo-shell">
+        <aside className="demo-sidebar" aria-label="Demo details">
+          <div>
+            <span className="status-dot" />
+            <span>Live demo</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Blocks</dt>
+              <dd>{blocks.length}</dd>
+            </div>
+            <div>
+              <dt>Mode</dt>
+              <dd>{readOnly ? 'Read only' : 'Editable'}</dd>
+            </div>
+            <div>
+              <dt>Package</dt>
+              <dd>@makesense2022/tiptap-editor</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section className="editor-surface" aria-label="Tiptap editor demo">
+          <Editor value={blocks} onChange={setBlocks} readOnly={readOnly} />
+        </section>
       </main>
     </div>
   )

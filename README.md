@@ -2,6 +2,10 @@
 
 A block-based TipTap editor with Notion-like interactions, drag sorting, slash menu, math rendering, tables, code blocks, and Markdown/ProseMirror conversion helpers.
 
+## Demo
+
+https://tiptap-editor-ochre.vercel.app
+
 ## Install
 
 ```bash

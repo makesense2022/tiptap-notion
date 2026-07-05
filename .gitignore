@@ -1,8 +1,10 @@
 node_modules/
 dist/
+dist-demo/
 .DS_Store
 *.tsbuildinfo
 *.log
 .env
 .env.*
 !.env.example
+.vercel
