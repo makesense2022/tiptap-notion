@@ -1,0 +1,1059 @@
+@import "katex/dist/katex.min.css";
+
+/* App layout */
+:root {
+  /* Light theme as default */
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f7f8fa;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #4f8cff;
+  --danger: #ff5c70;
+}
+
+/* Optional dark theme. Add class 'theme-dark' to body/app container to enable */
+.theme-dark {
+  --bg: #0b0d10;
+  --panel: #12161b;
+  --panel-2: #1a1f26;
+  --border: #232a34;
+  --text: #e5ecf4;
+  --muted: #9aa8b6;
+  --accent: #4f8cff;
+  --danger: #ff5c70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Editor */
+.editor {
+  background: var(--panel);
+  border: 1px solid;
+  /* Fallback first: hex or named color vars */
+  border-color: var(--border);
+  /* Tailwind HSL channel vars (e.g. "220 13% 91%") */
+  border-color: hsl(var(--border));
+  border-radius: 12px;
+  padding: 8px 0;
+}
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.block-wrapper {
+  position: relative;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.block-wrapper.drag-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+}
+
+.editor .block {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 4px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.editor .block:hover {
+  background: var(--panel-2);
+}
+
+/* Highlighted block (app-controlled) */
+.block-wrapper.highlighted .block {
+  background: #fff7c2 !important;
+  /* 柔和的浅黄色 */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.drag-handle {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 6px;
+  cursor: grab;
+  margin-top: 0;
+  border: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.drag-handle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.drag-handle svg {
+  pointer-events: none;
+}
+
+.drag-handle:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Notion-like: show drag handle only when hovering the whole block */
+.editor .block .drag-handle {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.editor .block:hover .drag-handle,
+.editor .block .drag-handle:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.block-editor {
+  min-height: 28px;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.tiptap-content {
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  writing-mode: horizontal-tb;
+  white-space: normal;
+  word-break: normal;
+}
+
+/* Tiptap content styles */
+.tiptap-content p {
+  margin: 8px 0;
+}
+
+.tiptap-content h1,
+.tiptap-content h2,
+.tiptap-content h3,
+.tiptap-content h4,
+.tiptap-content h5,
+.tiptap-content h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.tiptap-content h1 {
+  font-size: 28px;
+}
+
+.tiptap-content h2 {
+  font-size: 22px;
+}
+
+.tiptap-content h3 {
+  font-size: 18px;
+}
+
+.tiptap-content ul,
+.tiptap-content ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+/* 强制显示列表符号，避免被全局 reset 关闭 */
+/* 列表样式：为不同层级设置不同的项目符号/编号，避免所有层级都使用相同样式 */
+.tiptap-content ul,
+.tiptap-content ol {
+  list-style-position: outside;
+}
+
+/* 无序列表：disc -> circle -> square */
+.tiptap-content ul { list-style-type: disc; }
+.tiptap-content ul ul { list-style-type: circle; }
+.tiptap-content ul ul ul { list-style-type: square; }
+
+/* 有序列表：decimal -> lower-alpha -> lower-roman */
+.tiptap-content ol { list-style-type: decimal; }
+.tiptap-content ol ol { list-style-type: lower-alpha; }
+.tiptap-content ol ol ol { list-style-type: lower-roman; }
+
+.tiptap-content code {
+  background: #f2f2f2;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.tiptap-content pre {
+  background: #f6f6f6;
+  /* Notion-like light gray */
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  padding: 12px;
+  border-radius: 10px;
+  overflow: auto;
+  color: #1f2937;
+  /* neutral dark text */
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* 代码块内部的 <code> 不再套一层背景与边框，保持纯文本显示，由高亮着色 */
+.tiptap-content pre code {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+/* Dark theme adjustments for code */
+.theme-dark .tiptap-content code {
+  background: #1a1f26;
+  color: #e5ecf4;
+}
+
+.theme-dark .tiptap-content pre {
+  background: #12161b;
+  color: #e5ecf4;
+}
+
+.tiptap-content blockquote {
+  border-left: 3px solid;
+  border-left-color: var(--border);
+  border-left-color: hsl(var(--border));
+  margin: 8px 0;
+  padding-left: 12px;
+  color: var(--muted);
+}
+
+.tiptap-content hr {
+  border: none;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--border);
+  border-top-color: hsl(var(--border));
+  margin: 12px 0;
+}
+
+/* Highlight mark (tiptap Highlight renders <mark>) */
+.tiptap-content mark {
+  background: rgba(255, 245, 157, 0.9);
+  padding: 0 .1em;
+  border-radius: 2px;
+}
+
+/* Industry term mark: blue + bold text */
+.tiptap-content .term {
+  background: transparent;
+  border: 0;
+  padding: 0 .05em;
+  color: var(--accent);
+  color: hsl(var(--accent));
+  font-weight: 700;
+}
+
+/* Placeholder (shown only for empty blocks) */
+/* TipTap Placeholder typically adds either `is-editor-empty` or `is-empty` class, and `data-placeholder` attr */
+.tiptap-content p.is-editor-empty::before,
+.tiptap-content p.is-empty::before,
+.tiptap-content [data-placeholder]::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--muted);
+  opacity: 0.5;
+  /* 占位提示更浅 */
+  pointer-events: none;
+  height: 0;
+}
+
+/* 不在代码块里显示任何占位提示，避免遮挡与错位 */
+.tiptap-content pre[data-placeholder]::before,
+.tiptap-content pre [data-placeholder]::before,
+.tiptap-content code[data-placeholder]::before,
+.tiptap-content pre code[data-placeholder]::before {
+  content: none !important;
+}
+
+/* 避免表格内出现重复占位：
+   Placeholder 会同时给 <td>/<th> 与内部的 <p> 标记 data-placeholder，
+   这里统一隐藏单元格层级的占位（包括它内部所有子元素的占位）。 */
+.tiptap-content td[data-placeholder]::before,
+.tiptap-content th[data-placeholder]::before,
+.tiptap-content td [data-placeholder]::before,
+.tiptap-content th [data-placeholder]::before {
+  content: none !important;
+}
+
+/* Local overlay placeholder for newly added empty blocks */
+.block-placeholder {
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  color: var(--muted);
+  pointer-events: none;
+  font-size: 14px;
+}
+
+/* Tables */
+.tiptap-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.tiptap-content th,
+.tiptap-content td {
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tiptap-content th {
+  background: var(--panel-2);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 去除单元格内段落的上下外边距，避免拉高行高 */
+.tiptap-content th p,
+.tiptap-content td p {
+  margin: 0;
+}
+
+/* 若单元格内存在多个块级元素，仅消除首尾的外边距，保留中间间距 */
+.tiptap-content th> :first-child,
+.tiptap-content td> :first-child {
+  margin-top: 0;
+}
+
+.tiptap-content th> :last-child,
+.tiptap-content td> :last-child {
+  margin-bottom: 0;
+}
+
+/* 仅当单元格里只有一个段落时，用 flex 居中以对齐公式与文本（多块内容不受影响） */
+.tiptap-content th>p:only-child,
+.tiptap-content td>p:only-child {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+}
+
+/* Images */
+.tiptap-content img:not(.ProseMirror-separator) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  margin: 8px 0;
+}
+
+/* Resizable image node view */
+.tiptap-content .image-container {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  max-width: min(100%, 300px);
+  max-height: 350px;
+}
+
+.tiptap-content .image-container>img {
+  display: block;
+  max-width: 100%;
+  max-width: min(100%, 300px);
+  max-height: 350px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+}
+
+.tiptap-content .image-container .resize-handle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--panel-2);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  cursor: nwse-resize;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.reference-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 8px 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  background: var(--panel-2);
+}
+
+.reference-banner__header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.reference-banner__title {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.reference-banner__meta {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.reference-banner__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reference-banner__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 10px 12px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+}
+
+.reference-banner__item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reference-banner__item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reference-banner__item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.reference-banner__item-source {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.reference-banner__item-description {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.reference-banner__item-link {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.reference-banner__item-link:hover {
+  opacity: 0.8;
+}
+
+.reference-banner__item-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+
+/* Visual hint when hovering near the right edge for resizing */
+.tiptap-content .image-container.resize-hover-east > img {
+  border-color: var(--accent);
+  border-color: hsl(var(--accent));
+  box-shadow: 0 0 0 1px hsl(var(--accent));
+}
+
+.tiptap-content .image-container.resize-hover-south > img {
+  border-color: var(--accent);
+  border-color: hsl(var(--accent));
+  box-shadow: 0 0 0 1px hsl(var(--accent));
+}
+
+/* ProseMirror 内部的占位 IMG（用于 markCursor 等），需要彻底隐藏视觉效果且不影响布局 */
+.tiptap-content img.ProseMirror-separator {
+  display: inline !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  vertical-align: baseline !important;
+}
+
+/* 兜底：全局隐藏 ProseMirror 分隔占位（其它包可能没有 .tiptap-content 包裹） */
+img.ProseMirror-separator {
+  display: inline !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  vertical-align: baseline !important;
+}
+
+/* Math */
+.math-node.block {
+  display: block;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.math-node.inline {
+  display: inline-block;
+}
+
+/* KaTeX by default centers display-mode formulas via .katex-display { text-align: center }.
+   Left-align them inside tiptap content to match document flow and reduce vertical margins. */
+.tiptap-content .katex-display {
+  text-align: left;
+  margin: 2px 0;
+}
+
+.tiptap-content .katex-display>.katex {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Extra tightening when KaTeX renders inside our block container */
+.math-node.block .katex-display {
+  margin: 2px 0 !important;
+}
+
+/* Add line */
+.add-bar {
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.add-line {
+  padding: 6px 10px;
+  background: var(--panel-2);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  color: var(--text);
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-line:hover {
+  border-color: var(--accent);
+}
+
+/* Empty */
+.empty {
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Block menu */
+.block-menu {
+  position: fixed;
+  z-index: 1000;
+  background: var(--panel);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+  width: max-content;
+  max-width: 360px;
+  white-space: nowrap;
+}
+
+.block-menu-divider {
+  border: none;
+  border-top: 1px solid;
+  border-top-color: var(--border);
+  border-top-color: hsl(var(--border));
+  margin: 6px 0;
+}
+
+.block-menu-item {
+  width: auto;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  display: block;
+}
+
+.block-menu-item:hover {
+  background: var(--panel-2);
+}
+
+.block-menu-item.danger {
+  color: var(--danger);
+}
+
+.block-menu-item.danger:hover {
+  background: rgba(255, 92, 112, 0.08);
+}
+
+/* Readonly tweaks */
+.editor.readonly .drag-handle,
+.editor.readonly .add-bar,
+.editor.readonly .empty {
+  display: none;
+}
+
+/* Collapse grid to single column when handle is hidden */
+.editor.readonly .block {
+  grid-template-columns: 1fr;
+}
+
+.editor.readonly .image-container .resize-handle {
+  display: none;
+}
+
+/* Code toolbar (language select) */
+.code-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.code-lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.code-lang-select:focus {
+  outline: 2px solid var(--accent);
+  outline: 2px solid hsl(var(--accent));
+  outline-offset: 2px;
+}
+
+/* Resizable Image */
+.image-container {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  max-width: min(100%, 300px);
+  max-height: 350px;
+}
+
+.image-container>img {
+  display: block;
+  max-width: 100%;
+  max-width: min(100%, 300px);
+  max-height: 350px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+}
+
+.image-container .resize-handle {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 12px;
+  height: 12px;
+  background: var(--panel-2);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 3px;
+  cursor: nwse-resize;
+}
+
+/* Math editor modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.modal {
+  width: min(900px, 92vw);
+  height: min(360px, 70vh);
+  background: var(--panel);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid;
+  border-bottom-color: var(--border);
+  border-bottom-color: hsl(var(--border));
+  font-weight: 600;
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid;
+  border-bottom-color: var(--border);
+  border-bottom-color: hsl(var(--border));
+}
+
+.symbol-btn {
+  padding: 6px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.symbol-btn:hover {
+  border-color: var(--accent);
+}
+
+.display-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.modal-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  height: 100%;
+}
+
+.modal-content textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 10px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+.modal-preview {
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--panel-2);
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.modal-preview .katex-html {
+  text-align: center;
+}
+
+.modal-preview .katex-display {
+  text-align: center !important;
+  margin: 0 auto;
+}
+
+.modal-actions {
+  padding: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid;
+  border-top-color: var(--border);
+  border-top-color: hsl(var(--border));
+}
+
+.btn {
+  padding: 8px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 同时兼容 --accent 为十六进制或 HSL 通道值（如 "217 91% 60%"） */
+.btn.primary {
+  background: var(--accent);
+  background: hsl(var(--accent));
+  border-color: var(--accent);
+  border-color: hsl(var(--accent));
+  color: #fff;
+}
+
+/* 强化优先级，避免外部样式覆盖确认按钮的主色 */
+.modal-actions .btn.primary {
+  background: var(--accent) !important;
+  background: hsl(var(--accent)) !important;
+  border-color: var(--accent) !important;
+  border-color: hsl(var(--accent)) !important;
+  color: #fff !important;
+}
+
+/* Slash menu (Notion-like) */
+.slash-menu {
+  position: fixed;
+  z-index: 1600;
+  width: 320px;
+  max-height: 380px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px;
+}
+
+.slash-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.slash-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.slash-item:hover,
+.slash-item.active {
+  background: var(--panel-2);
+}
+
+.slash-empty {
+  padding: 8px 10px;
+  color: var(--muted);
+}
+
+.slash-search {
+  padding: 6px 0 0;
+}
+
+.slash-search input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid;
+  border-color: var(--border);
+  border-color: hsl(var(--border));
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+/* --------------------------------------------------
+   Notion-like drag drop indicator (浅蓝色横线提示)
+   -------------------------------------------------- */
+.block-wrapper.drop-top::before,
+.block-wrapper.drop-bottom::after,
+.drop-indicator.end {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #bfdbfe;
+  /* tailwind sky-200 */
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.15);
+  pointer-events: none;
+}
+
+.block-wrapper.drop-top::before {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  transform: translateY(-2px);
+}
+
+.block-wrapper.drop-bottom::after {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  transform: translateY(2px);
+}
+
+/* 末尾插入位置的横线 */
+.drop-indicator.end {
+  margin: 6px 8px 2px 8px;
+  pointer-events: none;
+}

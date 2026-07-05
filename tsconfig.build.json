@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "./dist"
+  },
+  "include": ["src/Editor/**/*", "src/utils/**/*"],
+  "exclude": ["node_modules", "dist", "src/main.tsx", "src/App.tsx"]
+}
