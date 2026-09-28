@@ -4,8 +4,7 @@ import { defaultMarkdownParser, schema, MarkdownParser, defaultMarkdownSerialize
 import { tableNodes } from "prosemirror-tables"
 
 
-// todo: 解析不了数学公式和表格
-// 要加别的 tokenizer，没时间折腾了
+// todo: add Markdown tokenizers for math formulas and tables.
 
 // Create a new schema that includes table nodes and math_node
 const mySchema = new Schema({
@@ -138,7 +137,6 @@ export const markdownToBlocks = (markdown: string): Block | null => {
   if (!json_notation.content) return null;
 
   const result = nodeToBlock(json_notation) as Block;
-  console.log("[markdownToBlocks] resulting blocks:", result);
   return result;
 };
 
