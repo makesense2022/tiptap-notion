@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    publicDir: false,
+    publicDir: isDemo ? 'public' : false,
     build: isDemo
       ? {
         outDir: 'dist-demo',
