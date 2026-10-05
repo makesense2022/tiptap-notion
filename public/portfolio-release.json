@@ -1,0 +1,10 @@
+{
+  "release": "4dfec90313ff4f7e49c81232600f0d26",
+  "sourceCommit": "b6d9c4ed928a7905db5b8801567b736b73e259ae",
+  "includesLocalChanges": true,
+  "inputFiles": 27,
+  "appFingerprint": "050ee50dbaa46721ebd46c46b4bfe3a9",
+  "clientRevision": "8e5d8f0fda6eb32f0e1f3fe937328ec5",
+  "generatedAt": "2026-09-30T17:10:48.261Z",
+  "productionVerified": false
+}

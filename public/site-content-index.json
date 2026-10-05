@@ -1,0 +1,16 @@
+{
+  "siteName": "Tiptap 编辑器演示",
+  "siteUrl": "https://tiptap-editor-ochre.vercel.app",
+  "pages": [
+    {
+      "path": "/",
+      "title": "Tiptap Notion-like Markdown Editor",
+      "description": "体验基于 Tiptap 的块编辑器：拖拽排序、斜杠菜单、数学公式、表格，以及演示文档的快照和 JSON 导入导出。"
+    },
+    {
+      "path": "/portfolio-privacy.html",
+      "title": "访问统计与隐私",
+      "description": "体验基于 Tiptap 的块编辑器：拖拽排序、斜杠菜单、数学公式、表格，以及演示文档的快照和 JSON 导入导出。"
+    }
+  ]
+}

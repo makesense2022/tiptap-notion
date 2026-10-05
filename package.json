@@ -24,11 +24,15 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && tsc -p tsconfig.build.json",
-    "build:demo": "vite build --mode demo --outDir dist-demo",
+    "build": "node scripts/site-foundation.mjs --prepare && vite build && tsc -p tsconfig.build.json && node scripts/site-foundation.mjs --finalize",
+    "build:demo": "node scripts/site-foundation.mjs --prepare && vite build --mode demo --outDir dist-demo && node scripts/site-foundation.mjs --finalize && node scripts/site-release.mjs",
     "preview": "vite preview",
     "prepublishOnly": "pnpm run build",
-    "typecheck": "tsc --noEmit --pretty"
+    "typecheck": "tsc --noEmit --pretty",
+    "test": "node --test tests/exports.test.mjs",
+    "foundation:prepare": "node scripts/site-foundation.mjs --prepare",
+    "foundation:finalize": "node scripts/site-foundation.mjs --finalize",
+    "predev": "node scripts/site-foundation.mjs --prepare --mode=off"
   },
   "publishConfig": {
     "access": "public"

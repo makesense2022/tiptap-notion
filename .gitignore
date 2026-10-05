@@ -34,3 +34,8 @@ test-results/
 .cache/
 .gradle/
 local.properties
+
+# Website foundation generated configuration
+.env*.local
+public/site-foundation-config.js
+docs/foundation-validation.json
