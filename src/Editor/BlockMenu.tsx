@@ -1,3 +1,4 @@
+import { useEditorText } from './locale'
 import React, { useEffect, useRef, useLayoutEffect, useState } from 'react'
 
 export type BlockMenuAction = 'delete' | 'duplicate' | 'insertAbove' | 'insertBelow'
@@ -12,6 +13,7 @@ interface BlockMenuProps {
 }
 
 const BlockMenu: React.FC<BlockMenuProps> = ({ visible, x, y, onAction, onClose, target }) => {
+  const t = useEditorText()
   const ref = useRef<HTMLDivElement | null>(null)
   const [pos, setPos] = useState<{ left: number; top: number }>({ left: x, top: y })
 
@@ -88,21 +90,21 @@ const BlockMenu: React.FC<BlockMenuProps> = ({ visible, x, y, onAction, onClose,
       role="menu"
     >
       <div className="block-menu-group" role="group" aria-label="Transform">
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('paragraph')}>转为 文本</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 1)}>转为 标题1</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 2)}>转为 标题2</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 3)}>转为 标题3</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('bulletList')}>转为 无序列表</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('orderedList')}>转为 有序列表</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('blockquote')}>转为 引用</button>
-        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('codeBlock')}>转为 代码块</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('paragraph')}>{t('转为 文本')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 1)}>{t('转为 标题1')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 2)}>{t('转为 标题2')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('heading', 3)}>{t('转为 标题3')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('bulletList')}>{t('转为 无序列表')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('orderedList')}>{t('转为 有序列表')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('blockquote')}>{t('转为 引用')}</button>
+        <button className="block-menu-item" role="menuitem" onClick={() => emitTransform('codeBlock')}>{t('转为 代码块')}</button>
       </div>
       <hr className="block-menu-divider" />
-      <button className="block-menu-item" role="menuitem" onClick={() => onAction('insertAbove')}>在上方插入一行</button>
-      <button className="block-menu-item" role="menuitem" onClick={() => onAction('insertBelow')}>在下方插入一行</button>
+      <button className="block-menu-item" role="menuitem" onClick={() => onAction('insertAbove')}>{t('在上方插入一行')}</button>
+      <button className="block-menu-item" role="menuitem" onClick={() => onAction('insertBelow')}>{t('在下方插入一行')}</button>
       <hr className="block-menu-divider" />
-      <button className="block-menu-item" role="menuitem" onClick={() => onAction('duplicate')}>复制此行</button>
-      <button className="block-menu-item danger" role="menuitem" onClick={() => onAction('delete')}>删除此行</button>
+      <button className="block-menu-item" role="menuitem" onClick={() => onAction('duplicate')}>{t('复制此行')}</button>
+      <button className="block-menu-item danger" role="menuitem" onClick={() => onAction('delete')}>{t('删除此行')}</button>
     </div>
   )
 }

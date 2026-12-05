@@ -1,3 +1,4 @@
+import { useEditorText } from './locale'
 import React, { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react'
 import type { Editor } from '@tiptap/core'
 
@@ -30,6 +31,7 @@ interface SlashMenuProps {
 }
 
 const SlashMenu: React.FC<SlashMenuProps> = ({ editor, visible, x, y, onClose }) => {
+  const t = useEditorText()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement | null>(null)
@@ -42,11 +44,11 @@ const SlashMenu: React.FC<SlashMenuProps> = ({ editor, visible, x, y, onClose })
     const q = query.trim().toLowerCase()
     if (!q) return defaultItems
     return defaultItems.filter(it => {
-      const inTitle = it.title.toLowerCase().includes(q)
+      const inTitle = [it.title, t(it.title)].some((label) => label.toLowerCase().includes(q))
       const inKeywords = (it.keywords || []).some(k => k.toLowerCase().startsWith(q))
       return inTitle || inKeywords
     })
-  }, [query])
+  }, [query, t])
 
   useEffect(() => {
     if (!visible) return
@@ -193,10 +195,10 @@ const SlashMenu: React.FC<SlashMenuProps> = ({ editor, visible, x, y, onClose })
               color: i === active ? '#1f2937' : undefined,
             }}
           >
-            {it.title}
+            {t(it.title)}
           </button>
         ))}
-        {!items.length && <div className="block-menu-item disabled">无匹配项</div>}
+        {!items.length && <div className="block-menu-item disabled">{t('无匹配项')}</div>}
       </div>
       <hr className="block-menu-divider" />
       <div className="px-2 py-1">
@@ -204,7 +206,7 @@ const SlashMenu: React.FC<SlashMenuProps> = ({ editor, visible, x, y, onClose })
           ref={inputRef}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="筛选..."
+          placeholder={t('筛选...')}
           className="w-full px-2 py-1 text-xs border border-gray-200 rounded"
         />
       </div>

@@ -1,3 +1,4 @@
+import { useEditorText } from './locale'
 import React from 'react'
 import clsx from 'clsx'
 
@@ -10,6 +11,7 @@ interface DragHandleProps {
 }
 
 const DragHandle: React.FC<DragHandleProps> = ({ onClick, onDragStart, onDragEnd, className, disabled }) => {
+  const t = useEditorText()
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     onClick(e);
@@ -27,7 +29,7 @@ const DragHandle: React.FC<DragHandleProps> = ({ onClick, onDragStart, onDragEnd
       type="button"
       className={clsx('drag-handle', className)}
       aria-label="Drag"
-      title="拖拽或点击打开菜单"
+      title={t('拖拽或点击打开菜单')}
       draggable={!disabled}
       onClick={handleClick}
       onDragStart={handleDragStart}

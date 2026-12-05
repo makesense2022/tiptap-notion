@@ -1,3 +1,4 @@
+import { useEditorText } from './locale'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import katex from 'katex'
 import type { Editor } from '@tiptap/core'
@@ -23,6 +24,7 @@ const symbols: Array<{ label: string; insert: string; cursorOffset?: number }> =
 ]
 
 const MathEditorModal: React.FC<Props> = ({ editor }) => {
+  const t = useEditorText()
   const [open, setOpen] = useState(false)
   const [latex, setLatex] = useState('')
   const [displayMode, setDisplayMode] = useState(true)
@@ -110,15 +112,15 @@ const MathEditorModal: React.FC<Props> = ({ editor }) => {
         aria-modal="true"
       >
         <div className="modal-header">
-          <div>公式编辑器</div>
+          <div>{t('公式编辑器')}</div>
           <button className="modal-close" onClick={onCancel}>×</button>
         </div>
         <div className="modal-toolbar">
           {symbols.map((s, i) => (
-            <button key={i} className="symbol-btn" onClick={() => insert(s.insert, s.cursorOffset)}>{s.label}</button>
+            <button key={i} className="symbol-btn" onClick={() => insert(s.insert, s.cursorOffset)}>{t(s.label)}</button>
           ))}
           <label className="display-toggle">
-            <input type="checkbox" checked={displayMode} onChange={(e) => setDisplayMode(e.target.checked)} /> 块级显示
+            <input type="checkbox" checked={displayMode} onChange={(e) => setDisplayMode(e.target.checked)} /> {t('块级显示')}
           </label>
         </div>
         <div className="modal-content">
@@ -126,15 +128,15 @@ const MathEditorModal: React.FC<Props> = ({ editor }) => {
             ref={textareaRef}
             value={latex}
             onChange={(e) => setLatex(e.target.value)}
-            placeholder={'输入 TeX 公式'}
+            placeholder={t('输入 TeX 公式')}
           />
           <div className="modal-preview">
             <div ref={previewRef} />
           </div>
         </div>
         <div className="modal-actions">
-          <button className="btn" onClick={onCancel}>取消</button>
-          <button className="btn primary" onClick={onConfirm}>确认</button>
+          <button className="btn" onClick={onCancel}>{t('取消')}</button>
+          <button className="btn primary" onClick={onConfirm}>{t('确认')}</button>
         </div>
       </div>
     </div>
