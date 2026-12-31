@@ -1179,3 +1179,8 @@ img.ProseMirror-separator {
   margin: 6px 8px 2px 8px;
   pointer-events: none;
 }
+
+.demo-language { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid currentColor; border-radius: 9px; }
+.demo-language button { border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; padding: 6px 9px; min-height: 34px; cursor: pointer; }
+.demo-language button[aria-pressed="true"] { background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 700; }
+.demo-language button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }

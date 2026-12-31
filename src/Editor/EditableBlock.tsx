@@ -1,3 +1,4 @@
+import { useEditorText } from './locale'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
@@ -171,6 +172,10 @@ const EditableBlock: React.FC<EditableBlockProps> = ({
   autoFocus,
 }) => {
   const [slash, setSlash] = useState<{ visible: boolean; x: number; y: number }>({ visible: false, x: 0, y: 0 })
+  const editorText = useEditorText()
+  const placeholder = editorText('输入/唤起菜单')
+  const placeholderRef = useRef(placeholder)
+  placeholderRef.current = placeholder
   const extensions = useMemo(() => {
     ensureLowlight()
     return [
@@ -206,7 +211,7 @@ const EditableBlock: React.FC<EditableBlockProps> = ({
     Placeholder.configure({
       placeholder: ({ node }: any) => (
         node?.type?.name === 'paragraph' || node?.type?.name === 'heading'
-      ) ? '输入/唤起菜单' : '',
+      ) ? placeholderRef.current : '',
       showOnlyWhenEditable: true,
       includeChildren: true,
     }),
@@ -416,6 +421,10 @@ const EditableBlock: React.FC<EditableBlockProps> = ({
       onChangeBlock(index, next)
     },
   } as any, [readOnly])
+
+  useEffect(() => {
+    if (editor && !editor.isDestroyed) editor.view.updateState(editor.state)
+  }, [editor, placeholder])
 
   // 自动聚焦到该块（用于标题回车后聚焦到新增块）
   useEffect(() => {
