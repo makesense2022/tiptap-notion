@@ -5,6 +5,7 @@
   "siteName": "Tiptap 编辑器演示",
   "description": "体验基于 Tiptap 的块编辑器：拖拽排序、斜杠菜单、数学公式、表格，以及演示文档的快照和 JSON 导入导出。",
   "siteUrl": "https://tiptap-editor-ochre.vercel.app",
+  "additionalProductionOrigins": ["https://qijian-tiptap.netlify.app"],
   "originEvidence": "Vercel project prj_t1nyBiV2cixk0BEFPPi2fzKcYUEq production alias, verified 2026-10-06",
   "indexing": "public",
   "framework": "vite",

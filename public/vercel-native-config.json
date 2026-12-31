@@ -1,0 +1,39 @@
+{
+  "siteId": "tiptap-editor",
+  "sdkVersion": "2.0.1",
+  "productionOrigins": [
+    "https://tiptap-editor-ochre.vercel.app",
+    "https://tiptap-editor-makesense2022s-projects.vercel.app"
+  ],
+  "publicRoutePatterns": [
+    "^/$",
+    "^/index\\.html$"
+  ],
+  "excludedPathSegments": [
+    "api",
+    "admin",
+    "private",
+    "auth",
+    "login",
+    "sign-in",
+    "sign-up",
+    "account",
+    "settings",
+    "journal",
+    "notes",
+    "records",
+    "checkout",
+    "payment",
+    "chat",
+    "dashboard",
+    "workspace",
+    "messages",
+    "profile",
+    "users",
+    "tasks",
+    "todo",
+    "history"
+  ],
+  "bundleSha256": "cef18f946f2af8a7dd49c258817e2998a863cb49647b2b5467fbfc1a4421fd8d",
+  "sourceBaselineDeployment": "dpl_qQSyPpJKcTwt3t2z3fQHhSXLqQYA"
+}

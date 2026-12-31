@@ -64,7 +64,12 @@ export function resolveConfig(config, env, modeOverride) {
   const posthogHost = httpsOrigin(env.POSTHOG_HOST || env.NEXT_PUBLIC_POSTHOG_HOST || env.VITE_POSTHOG_HOST || env.PUBLIC_POSTHOG_HOST);
   const mode = modeOverride || env.POSTHOG_MODE || env.NEXT_PUBLIC_POSTHOG_MODE || env.VITE_POSTHOG_MODE || env.PUBLIC_POSTHOG_MODE || 'production';
   if (!['production', 'local', 'off'].includes(mode)) throw new Error('POSTHOG_MODE must be production, local, or off');
-  return { ...config, siteUrl, posthogKey, posthogHost, mode, enabled: Boolean(posthogKey && posthogHost && config.analyticsEnabled !== false), productionOrigins: siteUrl ? [siteUrl] : [], publicRoutePatterns: routePatterns(config), googleVerification: env.GOOGLE_SITE_VERIFICATION || env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || env.VITE_GOOGLE_SITE_VERIFICATION || env.PUBLIC_GOOGLE_SITE_VERIFICATION || '', testRunId: mode === 'local' ? env.NEXT_PUBLIC_POSTHOG_TEST_RUN || 'manual-local' : undefined };
+  const additionalOrigins = (config.additionalProductionOrigins || []).map(value => {
+    const origin = httpsOrigin(value);
+    if (!origin || origin !== value) throw new Error('Additional production origins require verified HTTPS origins');
+    return origin;
+  });
+  return { ...config, siteUrl, posthogKey, posthogHost, mode, enabled: Boolean(posthogKey && posthogHost && config.analyticsEnabled !== false), productionOrigins: siteUrl ? [...new Set([siteUrl, ...additionalOrigins])] : [], publicRoutePatterns: routePatterns(config), googleVerification: env.GOOGLE_SITE_VERIFICATION || env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || env.VITE_GOOGLE_SITE_VERIFICATION || env.PUBLIC_GOOGLE_SITE_VERIFICATION || '', testRunId: mode === 'local' ? env.NEXT_PUBLIC_POSTHOG_TEST_RUN || 'manual-local' : undefined };
 }
 export function enrichHtml(html, route, config) {
   const match = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);

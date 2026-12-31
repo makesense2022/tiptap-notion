@@ -1,0 +1,7 @@
+{
+  "name": "tiptap-editor",
+  "deployment": "dpl_qQSyPpJKcTwt3t2z3fQHhSXLqQYA",
+  "fileCount": 161,
+  "source": "Exact files uploaded to existing production deployment",
+  "secretsExcluded": true
+}

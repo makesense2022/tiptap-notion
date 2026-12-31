@@ -1,1 +1,88 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>访问统计与隐私</title><meta name="robots" content="noindex,follow"><style>body{max-width:720px;margin:40px auto;padding:0 20px;font:17px/1.8 system-ui;color:#222;background:#faf9f6}button{padding:12px;font:inherit}a{color:#175769}</style></head><body><a href="/">返回网站</a><h1>访问统计与隐私</h1><section data-website-foundation-privacy><h2>PostHog 访问分析</h2><p>正式网站接入 PostHog，用本网站的匿名浏览器标识、页面路径、公开内容的打开与完成、阅读深度和站外链接域名分析使用过程。匿名浏览器标识存放在这台设备的浏览器中；没有可用存储时不启用 PostHog。不会把私人输入、搜索原文、完整查询参数、账号或健康与反思文本作为事件属性上传；不开启会话录屏。纠错和表单输入不进入这套统计。</p><p>PostHog 浏览器标识与原有自有统计标识是独立的。原有统计的 90 天期限适用于原有服务；PostHog 的数据保留依项目设置，浏览器标识可通过清理本站浏览器数据移除。下方关闭开关、DNT 和 GPC 会停止后续事件，不代表删除历史数据。服务提供方的基础设施日志另按其公开政策处理。</p><p><a href="https://posthog.com/privacy">PostHog 隐私说明</a></p></section><p>我们用自有统计服务了解网站是否有人使用、页面是否出错，从而决定优先改进哪些功能。统计仅在已配置的正式域名启用，本地开发和部署预览不计入。</p><p>收集页面浏览、匿名浏览器标识、会话、粗略内容类别、来源渠道、30 秒可见访问、已配置的开始/完成/分享/联系点击与演示页导出动作，以及脱敏的 JavaScript 错误类型和指纹。联系点击不等于已发送邮件，完成事件不等于真实学习效果或付款。</p><p>浏览器标识最多保留 90 天，会话按标签页与 30 分钟活动间隔识别。标识按网站哈希后保存，不跨网站追踪。没有可用存储时，只记录无法识别访客的访问，不猜测 UV。</p><p>原有自有统计不传输完整网址、查询参数、页面标题、表单和搜索内容、账号、健康/儿童/反思文本、错误消息或堆栈。服务端数据库不保存 IP；基础设施提供商 Cloudflare 的网络日志由其单独管理。事件最多保留 90 个自然日。</p><p>尊重 Do Not Track、Global Privacy Control 和下方关闭开关。拦截器、网络和关闭统计会造成漏计，因此统计不是准确人数或计费依据。</p><button id="toggle" type="button">关闭访问统计</button><p id="status" role="status"></p><p>联系：<a href="mailto:zhangjunnan510@gmail.com">zhangjunnan510@gmail.com</a></p><script>(function(){var b=document.getElementById('toggle'),s=document.getElementById('status');function refresh(){try{var off=localStorage.getItem('site-analytics:disabled')==='1';b.textContent=off?'开启访问统计':'关闭访问统计';s.textContent=off?'本浏览器已关闭统计。':'统计仅在正式域名启用；浏览器隐私设置优先。';}catch(e){s.textContent='存储不可用。可通过浏览器 Do Not Track 或 Global Privacy Control 关闭。';b.disabled=true;}}b.addEventListener('click',function(){try{var off=localStorage.getItem('site-analytics:disabled')!=='1';localStorage.setItem('site-analytics:disabled',off?'1':'0');if(off)localStorage.removeItem('site-analytics:visitor:v1');window.dispatchEvent(new Event('site-analytics-preference'));refresh();}catch(e){refresh();}});refresh();})();</script></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>访问统计与隐私</title><meta name="robots" content="noindex,follow"><style>body{max-width:720px;margin:40px auto;padding:0 20px;font:17px/1.8 system-ui;color:#222;background:#faf9f6}button{padding:12px;font:inherit}a{color:#175769}</style></head><body><a href="/">返回网站</a><h1>访问统计与隐私</h1><section data-website-foundation-privacy><h2>PostHog 访问分析</h2><p>正式网站接入 PostHog，用本网站的匿名浏览器标识、页面路径、公开内容的打开与完成、阅读深度和站外链接域名分析使用过程。匿名浏览器标识存放在这台设备的浏览器中；没有可用存储时不启用 PostHog。不会把私人输入、搜索原文、完整查询参数、账号或健康与反思文本作为事件属性上传；不开启会话录屏。纠错和表单输入不进入这套统计。</p><p>PostHog 浏览器标识与原有自有统计标识是独立的。原有统计的 90 天期限适用于原有服务；PostHog 的数据保留依项目设置，浏览器标识可通过清理本站浏览器数据移除。下方关闭开关、DNT 和 GPC 会停止后续事件，不代表删除历史数据。服务提供方的基础设施日志另按其公开政策处理。</p><p><a href="https://posthog.com/privacy">PostHog 隐私说明</a></p></section><p>我们用自有统计服务了解网站是否有人使用、页面是否出错，从而决定优先改进哪些功能。统计仅在已配置的正式域名启用，本地开发和部署预览不计入。</p><p>收集页面浏览、匿名浏览器标识、会话、粗略内容类别、来源渠道、30 秒可见访问、已配置的开始/完成/分享/联系点击与演示页导出动作，以及脱敏的 JavaScript 错误类型和指纹。联系点击不等于已发送邮件，完成事件不等于真实学习效果或付款。</p><p>浏览器标识最多保留 90 天，会话按标签页与 30 分钟活动间隔识别。标识按网站哈希后保存，不跨网站追踪。没有可用存储时，只记录无法识别访客的访问，不猜测 UV。</p><p>原有自有统计不传输完整网址、查询参数、页面标题、表单和搜索内容、账号、健康/儿童/反思文本、错误消息或堆栈。服务端数据库不保存 IP；基础设施提供商 Cloudflare 的网络日志由其单独管理。事件最多保留 90 个自然日。</p><p>尊重 Do Not Track、Global Privacy Control 和下方关闭开关。拦截器、网络和关闭统计会造成漏计，因此统计不是准确人数或计费依据。</p><button id="toggle" type="button">关闭访问统计</button><p id="status" role="status"></p><p>联系：<a href="mailto:zhangjunnan510@gmail.com">zhangjunnan510@gmail.com</a></p><script>(function(){var b=document.getElementById('toggle'),s=document.getElementById('status');function refresh(){try{var off=localStorage.getItem('site-analytics:disabled')==='1';b.textContent=off?'开启访问统计':'关闭访问统计';s.textContent=off?'本浏览器已关闭统计。':'统计仅在正式域名启用；浏览器隐私设置优先。';}catch(e){s.textContent='存储不可用。可通过浏览器 Do Not Track 或 Global Privacy Control 关闭。';b.disabled=true;}}b.addEventListener('click',function(){try{var off=localStorage.getItem('site-analytics:disabled')!=='1';localStorage.setItem('site-analytics:disabled',off?'1':'0');if(off)localStorage.removeItem('site-analytics:visitor:v1');window.dispatchEvent(new Event('site-analytics-preference'));refresh();}catch(e){refresh();}});refresh();})();</script>
+<script data-public-page-language>(function renderPublicPage(messages) {
+  const root = document.documentElement;
+  const ignore = 'script,style,template,noscript,svg,code,pre,[translate="no"],[data-user-content],[data-i18n-private]';
+  const translated = new WeakMap();
+  const localizedAttributes = new WeakMap();
+  const normalize = (value) => /^(en|zh)(?:[-_]|$)/i.exec(value || '')?.[1].toLowerCase();
+  const fromUrl = (url) => normalize(url.searchParams.get('lang') || url.searchParams.get('locale'))
+    || normalize(url.pathname.split('/')[1]);
+  const cookie = (name) => document.cookie.split('; ')
+    .find((entry) => entry.startsWith(`${name}=`))?.slice(name.length + 1);
+
+  function preferredLanguage() {
+    const explicit = fromUrl(new URL(location.href));
+    if (explicit) return explicit;
+    if (document.referrer) {
+      const previous = new URL(document.referrer);
+      if (previous.origin === location.origin && fromUrl(previous)) return fromUrl(previous);
+    }
+    let saved;
+    try { saved = localStorage.getItem('portfolio-language'); } catch { /* Storage is optional. */ }
+    return normalize(cookie('portfolio-language')) || normalize(saved)
+      || normalize(window.PortfolioLanguage?.language) || normalize(navigator.language)
+      || normalize(root.lang) || 'zh';
+  }
+
+  let language = preferredLanguage();
+  const lookup = (value) => Object.hasOwn(messages, value.replace(/\s+/g, ' ').trim())
+    ? messages[value.replace(/\s+/g, ' ').trim()]
+    : undefined;
+
+  function updateText(node) {
+    const value = node.textContent;
+    const previous = translated.get(node);
+    if (language === 'zh') {
+      if (previous?.english === value) node.textContent = previous.original;
+      translated.delete(node);
+      return;
+    }
+    const text = lookup(value);
+    if (!text) return;
+    const english = value.replace(value.trim(), text);
+    if (english === value) return;
+    translated.set(node, { english, original: value });
+    node.textContent = english;
+  }
+
+  function updateAttributes() {
+    const elements = root.querySelectorAll('[title],[aria-label],[placeholder],[alt],meta[name="description"],meta[property="og:title"],meta[property="og:description"]');
+    for (const element of elements) {
+      if (element.closest(ignore)) continue;
+      let saved = localizedAttributes.get(element);
+      for (const key of ['title', 'aria-label', 'placeholder', 'alt', 'content']) {
+        const source = element.getAttribute(key);
+        if (!source) continue;
+        if (language === 'zh') {
+          const previous = saved?.get(key);
+          if (previous?.english === source) element.setAttribute(key, previous.original);
+          saved?.delete(key);
+          continue;
+        }
+        const english = lookup(source);
+        if (!english || english === source) continue;
+        if (!saved) localizedAttributes.set(element, saved = new Map());
+        saved.set(key, { english, original: source });
+        element.setAttribute(key, english);
+      }
+    }
+  }
+
+  function render() {
+    root.lang = language === 'en' ? 'en' : 'zh-CN';
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => node.parentElement?.closest(ignore)
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    while (walker.nextNode()) updateText(walker.currentNode);
+    updateAttributes();
+  }
+
+  render();
+  new MutationObserver(render).observe(document.body, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('portfolio-language:change', (event) => {
+    language = normalize(event.detail?.language) || preferredLanguage();
+    render();
+  });
+})({"PostHog 浏览器标识与原有自有统计标识是独立的。原有统计的 90 天期限适用于原有服务；PostHog 的数据保留依项目设置，浏览器标识可通过清理本站浏览器数据移除。下方关闭开关、DNT 和 GPC 会停止后续事件，不代表删除历史数据。服务提供方的基础设施日志另按其公开政策处理。":"PostHog uses a browser identifier separate from the one used by our earlier analytics service. The earlier service's 90-day retention period applies to that service. PostHog retention follows the project's settings. Clearing this site's browser data removes its browser identifier. The opt-out control below, Do Not Track and Global Privacy Control stop future events. Previously collected data is handled separately. Infrastructure logs are governed by the providers' published policies.","PostHog 访问分析":"PostHog analytics","PostHog 隐私说明":"PostHog privacy notice","关闭访问统计":"Turn off analytics","原有自有统计不传输完整网址、查询参数、页面标题、表单和搜索内容、账号、健康/儿童/反思文本、错误消息或堆栈。服务端数据库不保存 IP；基础设施提供商 Cloudflare 的网络日志由其单独管理。事件最多保留 90 个自然日。":"Email the creator to report an issue, discuss the project or propose a collaboration.","存储不可用。可通过浏览器 Do Not Track 或 Global Privacy Control 关闭。":"Browser storage is unavailable. Use Do Not Track or Global Privacy Control in your browser to opt out.","尊重 Do Not Track、Global Privacy Control 和下方关闭开关。拦截器、网络和关闭统计会造成漏计，因此统计不是准确人数或计费依据。":"We honor Do Not Track, Global Privacy Control and the opt-out switch below. Blocking tools, network conditions and opt-outs can reduce the count. These figures are unsuitable for exact audience counts or billing.","开启访问统计":"Turn on analytics","我们用自有统计服务了解网站是否有人使用、页面是否出错，从而决定优先改进哪些功能。统计仅在已配置的正式域名启用，本地开发和部署预览不计入。":"We use first-party analytics to understand which features people use and where pages fail, so we can prioritize improvements. Collection is limited to configured production domains. Local development and deployment previews are excluded.","收集页面浏览、匿名浏览器标识、会话、粗略内容类别、来源渠道、30 秒可见访问、已配置的开始/完成/分享/联系点击与演示页导出动作，以及脱敏的 JavaScript 错误类型和指纹。联系点击不等于已发送邮件，完成事件不等于真实学习效果或付款。":"We collect page views, anonymous browser identifiers, sessions, broad content categories, referral channels, visits with 30 seconds of visible time, configured start, completion, share and contact actions, demo export actions, and sanitized JavaScript error types and fingerprints. A contact click records the action only. A completion event records progress in the product, independently of learning outcomes or payment.","本浏览器已关闭统计。":"Analytics is turned off in this browser.","正式网站接入 PostHog，用本网站的匿名浏览器标识、页面路径、公开内容的打开与完成、阅读深度和站外链接域名分析使用过程。匿名浏览器标识存放在这台设备的浏览器中；没有可用存储时不启用 PostHog。不会把私人输入、搜索原文、完整查询参数、账号或健康与反思文本作为事件属性上传；不开启会话录屏。纠错和表单输入不进入这套统计。":"On the production site, PostHog uses this site's anonymous browser identifier, page paths, opens and completions of public content, reading depth and external link domains to understand use. The anonymous identifier is stored in this device's browser. PostHog stays off when browser storage is unavailable. Private input, raw searches, full query parameters, account information, health text and reflections are excluded from event data. Session replay is disabled. Corrections and form input are also excluded.","浏览器标识最多保留 90 天，会话按标签页与 30 分钟活动间隔识别。标识按网站哈希后保存，不跨网站追踪。没有可用存储时，只记录无法识别访客的访问，不猜测 UV。":"Browser identifiers are kept for up to 90 days. Sessions are tracked per tab with a 30-minute inactivity interval. Identifiers are hashed per site and are not used to track visitors across websites. When storage is unavailable, we count visits without identifying visitors or estimating unique visitor totals.","统计仅在正式域名启用；浏览器隐私设置优先。":"Analytics is enabled only on production domains. Browser privacy settings take precedence.","联系：":"Contact","访问统计与隐私":"Analytics and privacy","返回网站":"Back to the website","Vercel 访问分析":"Vercel Web Analytics","Vercel 隐私政策":"Vercel Privacy Policy","访问统计与关闭选项":"Analytics and opt-out options","正式 Vercel 域名使用 Vercel Web Analytics 统计经过筛选的公开页面访问。浏览器通过本站路径发送公开页面地址；本接入会移除查询参数、片段和原始来源网址，不上传表单、搜索、健康或财务输入，不调用身份识别、Cookie 或自定义事件。服务端可能根据网络请求统计粗略地区、设备和浏览器信息，基础设施日志按 Vercel 的隐私政策处理。":"Vercel Web Analytics measures visits to selected public pages on the production Vercel domain. The browser sends public page paths through this site, with query strings, fragments and the original referrer removed. Form, search, health and financial inputs are excluded. The integration uses no identity calls, cookies or custom events. The server may derive a coarse region, device and browser from network requests. Vercel's privacy policy covers infrastructure logs.","下方现有关闭开关、Do Not Track 和 Global Privacy Control 同时控制本次 Vercel 接入。本地开发、临时预览及私有路径不发送浏览事件。关闭只停止后续收集，不代表删除历史数据。":"The existing opt-out switch, Do Not Track and Global Privacy Control apply to Vercel analytics as well. Local development, temporary previews and private paths are excluded. Opting out stops future collection. Previously collected data is handled separately.","当前环境不采集；正式域名和配置确认后才可启用。":"Analytics is off in this environment. Collection requires a configured production domain.","当前是本地、预览或未配置环境，统计未启用。":"Analytics is off for local, preview or unconfigured environments.","当前环境未启用匿名统计采集。":"Anonymous analytics is off in this environment."});</script>
+</body></html>
